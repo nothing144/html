@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        /* Applied to: All elements (*) - CSS Reset to remove default browser styling */
+        * {
+            margin: 0; /* Removes default margins from all elements */
+            padding: 0; /* Removes default padding from all elements */
+            box-sizing: border-box; /* Includes padding and border in element's total width/height */
+        }
+
+        /* Applied to: <body> tag - Overall page background and typography */
+        body {
+            font-family: Georgia, 'Times New Roman', serif; /* Elegant serif font for the gallery */
+            background: #1a1a1a; /* Dark gray/black background for gallery aesthetic */
+            min-height: 100vh; /* Ensures body fills at least full viewport height */
+            padding: 60px 20px; /* Adds generous spacing around the page content */
+        }
+
+        /* Applied to: <div class="container"> - Main content wrapper */
+        .container {
+            max-width: 1100px; /* Limits maximum width of the content */
+            margin: 0 auto; /* Centers the container horizontally */
+        }
+
+        /* Applied to: <h1> elements - Main page title styling */
+        h1 {
+            text-align: center; /* Centers the heading text */
+            color: #e8e8e8; /* Light gray color for contrast on dark background */
+            font-size: 2em; /* Large font size for the title */
+            font-weight: 400; /* Normal weight for elegant look */
+            letter-spacing: 8px; /* Wide spacing between letters */
+            text-transform: uppercase; /* Makes text all uppercase */
+            margin-bottom: 15px; /* Space below the heading */
+        }
+
+        /* Applied to: <p class="subtitle"> - Subtitle below main heading */
+        .subtitle {
+            text-align: center; /* Centers the subtitle text */
+            color: #888; /* Medium gray color */
+            font-size: 0.9em; /* Slightly smaller than normal text */
+            letter-spacing: 3px; /* Moderate letter spacing */
+            margin-bottom: 50px; /* Large space below subtitle */
+            padding-bottom: 30px; /* Space above the border */
+            border-bottom: 1px solid #333; /* Subtle dark border separator */
+        }
+
+        /* Applied to: <div class="gallery"> - Grid container for images */
+        .gallery {
+            display: grid; /* Enables CSS Grid layout */
+            grid-template-columns: repeat(3, 1fr); /* Creates 3 equal-width columns */
+            gap: 20px; /* Space between grid items */
+        }
+
+        /* Applied to: <div class="gallery-item"> - Individual image container */
+        .gallery-item {
+            position: relative; /* Allows absolute positioning of caption */
+            overflow: hidden; /* Hides image overflow during scale animation */
+            aspect-ratio: 4/3; /* Maintains 4:3 aspect ratio for images */
+        }
+
+        /* Applied to: <a> inside .gallery-item - Link wrapper for images */
+        .gallery-item a {
+            display: block; /* Makes link fill the entire container */
+            width: 100%; /* Full width of parent */
+            height: 100%; /* Full height of parent */
+        }
+
+        /* Applied to: <img> inside .gallery-item - Image styling */
+        .gallery-item img {
+            width: 100%; /* Image fills container width */
+            height: 100%; /* Image fills container height */
+            object-fit: cover; /* Crops image to fill space without distortion */
+            display: block; /* Removes bottom spacing from inline images */
+            filter: grayscale(30%); /* Applies subtle grayscale effect */
+            transition: filter 0.4s ease, transform 0.4s ease; /* Smooth animation for hover effects */
+        }
+
+        /* Applied to: <img> inside .gallery-item on hover - Image hover effect */
+        .gallery-item:hover img {
+            filter: grayscale(0%); /* Removes grayscale on hover (full color) */
+            transform: scale(1.02); /* Slight zoom effect on hover */
+        }
+
+        /* Applied to: <p class="caption"> - Image caption overlay */
+        .caption {
+            position: absolute; /* Positions caption over the image */
+            bottom: 0; /* Anchors to bottom of image */
+            left: 0; /* Stretches from left edge */
+            right: 0; /* Stretches to right edge */
+            padding: 20px 15px; /* Space inside the caption */
+            background: linear-gradient(transparent, rgba(0,0,0,0.8)); /* Gradient overlay for readability */
+            color: #fff; /* White text color */
+            font-size: 0.85em; /* Slightly smaller text */
+            letter-spacing: 2px; /* Spacing between letters */
+            text-transform: uppercase; /* Makes caption text uppercase */
+            opacity: 0; /* Hidden by default */
+            transform: translateY(10px); /* Slightly below final position */
+            transition: opacity 0.3s ease, transform 0.3s ease; /* Smooth fade and slide animation */
+        }
+
+        /* Applied to: .caption when .gallery-item is hovered - Shows caption on hover */
+        .gallery-item:hover .caption {
+            opacity: 1; /* Fully visible on hover */
+            transform: translateY(0); /* Moves to final position */
+        }
+
+        /* Applied to: <div class="footer"> - Page footer section */
+        .footer {
+            text-align: center; /* Centers footer text */
+            margin-top: 50px; /* Space above footer */
+            padding-top: 30px; /* Space inside above content */
+            border-top: 1px solid #333; /* Subtle border separator */
+            color: #666; /* Medium gray text color */
+            font-size: 0.8em; /* Smaller text for footer */
+            letter-spacing: 2px; /* Spacing between letters */
+        }
+
+        /* Applied to: Screens smaller than 768px - Tablet/Mobile responsive styles */
+        @media (max-width: 768px) {
+            /* Applied to: .gallery on mobile - Single column layout */
+            .gallery {
+                grid-template-columns: 1fr; /* Changes to single column on mobile */
+                gap: 15px; /* Reduced gap between items */
+            }
+
+            /* Applied to: h1 on mobile - Smaller title on small screens */
+            h1 {
+                font-size: 1.4em; /* Reduced font size for mobile */
+                letter-spacing: 4px; /* Reduced letter spacing */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Heading using h1 tag -->
+        <h1>My Image Gallery</h1>
+        <p class="subtitle">A Collection of Photographs</p>
+
+        <div class="gallery">
+            <!-- Image 1 - Clickable, opens larger version in new tab -->
+            <div class="gallery-item">
+                <a href="https://picsum.photos/id/1018/1200/800" target="_blank">
+                    <img src="https://picsum.photos/id/1018/400/300" alt="A beautiful mountain landscape with misty peaks">
+                </a>
+                <p class="caption">Mountain Landscape</p>
+            </div>
+
+            <!-- Image 2 - Clickable, opens larger version in new tab -->
+            <div class="gallery-item">
+                <a href="https://picsum.photos/id/1015/1200/800" target="_blank">
+                    <img src="https://picsum.photos/id/1015/400/300" alt="A peaceful river flowing through a forest">
+                </a>
+                <p class="caption">River in Forest</p>
+            </div>
+
+            <!-- Image 3 - Clickable, opens larger version in new tab -->
+            <div class="gallery-item">
+                <a href="https://picsum.photos/id/1019/1200/800" target="_blank">
+                    <img src="https://picsum.photos/id/1019/400/300" alt="Ocean waves crashing on a rocky coastline">
+                </a>
+                <p class="caption">Ocean Coastline</p>
+            </div>
+        </div>
+
+        <p class="footer">Click on any image to view full size</p>
+    </div>
+</body>
+</html>

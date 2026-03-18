@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Report Table</title>
+    <style>
+        /* Applied to: <body> tag - Sets the overall page styling */
+        body {
+            font-family: Arial, sans-serif; /* Sets the font for all text on the page */
+            padding: 20px; /* Adds space around the page content */
+        }
+
+        /* Applied to: <table> element - Main table container styling */
+        table {
+            border-collapse: collapse; /* Removes gaps between table cell borders */
+            width: 80%; /* Table takes 80% of the page width */
+            margin: 20px auto; /* Centers the table with top/bottom margin of 20px */
+        }
+
+        /* Applied to: <table>, <th>, <td> elements - Adds borders to the table */
+        table, th, td {
+            border: 1px solid black; /* Adds a 1px black border to all cells */
+        }
+
+        /* Applied to: <th> (header cells) and <td> (data cells) - Cell content styling */
+        th, td {
+            padding: 10px; /* Adds space inside each cell */
+            text-align: center; /* Centers the text in each cell */
+        }
+
+        /* Applied to: <th> elements - Header row styling */
+        th {
+            background-color: #f2f2f2; /* Light gray background for header cells */
+        }
+
+        /* Applied to: <caption> element - Table title styling */
+        caption {
+            font-size: 1.5em; /* Makes the caption text larger */
+            font-weight: bold; /* Makes the caption text bold */
+            margin-bottom: 10px; /* Adds space below the caption */
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <caption>Student Report</caption>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Roll No.</th>
+                <th>Math</th>
+                <th>Science</th>
+                <th>English</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>A</td>
+                <td>101</td>
+                <td>85</td>
+                <td>90</td>
+                <td>78</td>
+                <td>A</td>
+            </tr>
+            <tr>
+                <td>b</td>
+                <td>102</td>
+                <td>92</td>
+                <td>88</td>
+                <td>95</td>
+                <td>A+</td>
+            </tr>
+            <tr>
+                <td>c</td>
+                <td>103</td>
+                <td>75</td>
+                <td>80</td>
+                <td>70</td>
+                <td>B</td>
+            </tr>
+            <tr>
+                <td>d</td>
+                <td>104</td>
+                <td>68</td>
+                <td>72</td>
+                <td>65</td>
+                <td>C</td>
+            </tr>
+            <tr>
+                <td>e</td>
+                <td>105</td>
+                <td>95</td>
+                <td>98</td>
+                <td>92</td>
+                <td>A+</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
